@@ -23,6 +23,7 @@ interface Props {
   state: CustomVarState;
   baseline?: ConfigVar | null;
   showOnlyModified?: boolean;
+  defaultExpanded?: boolean;
   onChange: (state: CustomVarState) => void;
   onSave: (variable: CustomVar) => void;
 }
@@ -44,8 +45,9 @@ class CustomVariable extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
 
-    // Get expansion state from global map, defaulting to false
-    const initialExpanded = expansionStates.get(props.path) || false;
+    // Get expansion state from global map, falling back to the default
+    const initialExpanded =
+      expansionStates.get(props.path) ?? props.defaultExpanded ?? false;
 
     this.state = {
       expanded: initialExpanded,
@@ -67,7 +69,10 @@ class CustomVariable extends Component<Props, State> {
 
   componentDidMount() {
     // Ensure the global state is in sync with component state
-    const globalExpanded = expansionStates.get(this.props.path) || false;
+    const globalExpanded =
+      expansionStates.get(this.props.path) ??
+      this.props.defaultExpanded ??
+      false;
     if (globalExpanded !== this.state.expanded) {
       this.setState({ expanded: globalExpanded });
     }
@@ -76,7 +81,10 @@ class CustomVariable extends Component<Props, State> {
   componentDidUpdate(prevProps: Props) {
     // If the path changed, update to the new path's expansion state
     if (prevProps.path !== this.props.path) {
-      const newExpanded = expansionStates.get(this.props.path) || false;
+      const newExpanded =
+        expansionStates.get(this.props.path) ??
+        this.props.defaultExpanded ??
+        false;
       this.setState({ expanded: newExpanded });
     }
   }

@@ -146,6 +146,9 @@ const ConfigView = ({
     (key) => key !== HARDWARE_CATEGORY,
   );
 
+  // A lone category has nothing to be told apart from, so start it expanded
+  const hasSingleCategory = sortedKeys.length === 1;
+
   // Filter keys if showOnlyModified is enabled
   if (showOnlyModified) {
     sortedKeys = sortedKeys.filter((key) => {
@@ -229,6 +232,7 @@ const ConfigView = ({
                     : null
                 }
                 showOnlyModified={showOnlyModified}
+                defaultExpanded={hasSingleCategory}
                 onChange={(newState) =>
                   dispatch({
                     type: 'UPDATE_CONFIG',
