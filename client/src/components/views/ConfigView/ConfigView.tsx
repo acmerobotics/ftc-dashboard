@@ -234,13 +234,8 @@ const ConfigView = ({
                     type: 'UPDATE_CONFIG',
                     configRoot: {
                       __type: 'custom',
-                      __value: sortedKeys.reduce(
-                        (acc, key2) => ({
-                          ...acc,
-                          [key2]: key === key2 ? newState : rootValue[key2],
-                        }),
-                        {},
-                      ),
+                      // include categories that are not displayed here
+                      __value: { ...rootValue, [key]: newState },
                     },
                   })
                 }
