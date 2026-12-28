@@ -71,7 +71,7 @@ public class ReflectionConfig {
                     } else {
                         for (Field nestedField : fieldClass.getFields()) {
                             if (Modifier.isFinal(field.getModifiers())
-                                    || Modifier.isStatic(field.getModifiers())) {
+                                    || Modifier.isStatic(nestedField.getModifiers())) {
                                 continue;
                             }
 
